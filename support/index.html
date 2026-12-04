@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>KUJI for Mac: help | SORAMITSU</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/store-document.css">
+<link rel="alternate" hreflang="ja" href="/ja/support/">
+</head>
+<body>
+<header>
+  <a href="/" aria-label="KUJI"><img src="/assets/mark.svg" width="32" height="32" alt=""> KUJI</a>
+  <a lang="ja" hreflang="ja" href="/ja/support/">日本語</a>
+</header>
+<main>
+
+<h1>KUJI for Mac: help</h1>
+<p>KUJI is an AI-driven antivirus for your Mac. It checks new downloads and the folders you choose, on your Mac, and sends nothing anywhere.
+This page explains how to use it and what to do when something is not as you expect.</p>
+<h2>Getting started</h2>
+<ol>
+<li>Open KUJI, read the first screen, and click <strong>Continue</strong>.</li>
+<li>Subscribe on the <strong>Subscription</strong> screen. If you already subscribed, on this Mac or another one with the same Apple Account, click
+<strong>Restore Purchases</strong>.</li>
+<li><strong>Status</strong> then says &quot;KUJI is on&quot; and lists the folders it checks. Downloads is always among them.</li>
+</ol>
+<h2>Choosing the folders KUJI checks</h2>
+<p>KUJI can read only Downloads and the folders you give it. Downloads is included from the start: macOS lets KUJI read it without asking,
+and it cannot be removed from the list.</p>
+<ul>
+<li>To add a folder, open <strong>Settings</strong> and click <strong>Add Folders…</strong>, then choose the folder in the panel macOS shows. To let <strong>Scan Now</strong> check
+everything in your home folder that macOS allows, click <strong>Add Your Home Folder…</strong>. Watching for new files still covers only the top level
+of each folder in the list, so add Desktop or Documents too if you want new files there checked as they arrive.</li>
+<li>To stop KUJI reading a folder you added, click <strong>Remove</strong> beside it in <strong>Settings</strong>. Changing the list restarts KUJI's scanner, which
+stops a scan that is running.</li>
+<li>If a folder you added is deleted, or is on a disk that is not connected, KUJI does not check it: it shows the folder as &quot;Not found, so
+not checked&quot;, or leaves it off the list until it can be reached again. A folder you move is usually followed to its new place.</li>
+</ul>
+<h2>Watching for new files</h2>
+<p>While KUJI is open, in its window or in the menu bar, it lists the top level of each folder in its list every three seconds. When a new
+or changed file there can carry a program (a program, a script, an archive such as a zipped app, a disk image, an installer package, or a
+document that can hold macros or scripts), it scans it once the file has stopped changing, usually a few seconds after it arrives. A
+download still arriving is scanned when it is finished. While a scan you asked for is running, new files wait until it has finished.</p>
+<ul>
+<li>Closing the window leaves KUJI running in the menu bar. Quitting it stops the watching.</li>
+<li>To have it open whenever you log in, turn on <strong>Open KUJI when you log in</strong> in <strong>Settings</strong>. macOS may ask you to allow it in System Settings &gt;
+General &gt; Login Items.</li>
+<li>Files inside subfolders are not watched, and nor are apps, which are folders. <strong>Scan Now</strong> on <strong>Status</strong> checks every folder,
+subfolders and the files inside apps included.</li>
+<li>KUJI counts recognized disk images (.dmg) and flat installer packages (.pkg) as <strong>Not assessed</strong>. Within its scan limits, it checks
+the file's fingerprint and applies rules to its own bytes. The contents stay unopened.</li>
+<li>A new file larger than 64 MiB is not opened in the background. If it is no larger than 256 MiB, it is still compared with the
+fingerprints. It counts as <strong>Not assessed</strong> in the background. <strong>Scan Now</strong> examines up to 512 MiB of a file.</li>
+<li>A file that appears and is removed again within a few seconds can be missed. In a folder with more than 4,096 items, KUJI watches only
+the first 4,096 it is given.</li>
+</ul>
+<h2>What KUJI found, and what it did</h2>
+<p><strong>Found</strong> lists what KUJI has found, newest first, and keeps the latest 500 when KUJI is closed and opened again. It shows them in groups:</p>
+<ul>
+<li><strong>Quarantined.</strong> The file matched the fingerprint of a known malicious file exactly, so KUJI quarantined it at once. You can put it back
+from <strong>Quarantine</strong>.</li>
+<li><strong>Flagged by the AI model.</strong> Only KUJI's on-device AI model flagged the file. Legitimate programs can be flagged too, so KUJI left it where
+it is. Click <strong>Quarantine…</strong> if you want it quarantined, or leave it if you know and trust it.</li>
+<li><strong>Found, and left in place.</strong> One of KUJI's rules matched, such as an Office macro that starts a program when the document opens. KUJI
+reports it and does not move it. Delete it yourself if you do not want it.</li>
+<li><strong>Test file (EICAR).</strong> The harmless test file that every scanner recognizes. It shows only that scanning works, and KUJI leaves it alone.</li>
+</ul>
+<p>To see KUJI work, save the EICAR test file in Downloads. In Terminal:</p>
+<pre><code>printf '%s' 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*' &gt; ~/Downloads/eicar.com
+</code></pre>
+<p>Usually a few seconds later, KUJI lists it as a test file. If notifications are on, KUJI also sends a quiet one, which macOS may put
+straight into Notification Center without showing it on screen. Delete the file afterwards.</p>
+<h2>What the scan counts mean</h2>
+<ul>
+<li><strong>Files examined</strong>: files KUJI could examine completely.</li>
+<li><strong>Partly examined</strong>: files KUJI could examine only in part, for example an archive with more inside it than KUJI looks through, or a ZIP
+archive with encrypted files in it.</li>
+<li><strong>Not assessed</strong>: files KUJI could not read or whose contents it could not assess. These include recognized disk images, flat installer
+packages, 7z and RAR archives.</li>
+</ul>
+<p>Finding nothing means only that nothing matched in what could be examined. KUJI never calls a file clean.</p>
+<p>If <strong>Status</strong> says that files are not being examined because the isolated scanner could not be set up, KUJI reports every file as not
+assessed rather than open it outside its isolation. Please write to us with your macOS version.</p>
+<h2>The quarantine</h2>
+<p>A quarantined file is moved out of its folder and kept encrypted in KUJI's own storage, so it cannot be opened or run by accident.</p>
+<ul>
+<li><strong>Put Back…</strong> returns the file to the folder it came from, with its original details. KUJI never puts a file back over another one:
+if something else now has that name, it puts the file beside it, with &quot;.restored-&quot; and a short code added to its name. If that name is
+taken too, the file stays in quarantine.</li>
+<li><strong>Delete Forever…</strong> removes the file for good. It cannot be put back afterwards.</li>
+<li>You can open <strong>Quarantine</strong> to list files and use <strong>Put Back…</strong> or <strong>Delete Forever…</strong> without a subscription, including after a refund.
+If KUJI cannot read the list, it says the list is unavailable.</li>
+<li>KUJI quarantines by itself at most ten files in ten minutes, and none once its quarantine holds 128 files or 1 GiB, or when it would
+leave less than 2 GiB free on your Mac. A file it could not quarantine is listed under <strong>Found</strong> with the reason, and has no
+<strong>Quarantine…</strong> button. To have KUJI try again, delete from <strong>Quarantine</strong> what you no longer need, or wait ten minutes, then scan again.</li>
+<li>KUJI recognizes a known malicious file by the first 160 bits of its SHA-256, and before moving it checks that the whole SHA-256 of what it
+copies is the one its scan found. From <strong>Found</strong>, too, KUJI quarantines a file only if it is still exactly the file it found. If it has
+changed since, scan again.</li>
+</ul>
+<h2>If KUJI flagged a file you trust</h2>
+<p>Put it back from <strong>Quarantine</strong> or leave it where it is. We would like to hear about it: write to us with the file's name, where it came
+from, and what KUJI said. Please do not send the file itself unless we ask.</p>
+<h2>Your subscription</h2>
+<ul>
+<li>The KUJI for Mac subscription renews annually. When your subscription ends, KUJI stops scanning, watching folders
+and quarantining new files. You can still manage files in <strong>Quarantine</strong>.</li>
+<li>To cancel, open the App Store, click your name, then your name again, then <strong>Subscriptions</strong>, and choose KUJI. Apple's instructions:
+<a href="https://support.apple.com/118428">https://support.apple.com/118428</a></li>
+<li>Refunds are decided by Apple: <a href="https://support.apple.com/118223">https://support.apple.com/118223</a></li>
+<li>On another Mac signed in to the same Apple Account, install KUJI and click <strong>Restore Purchases</strong>. Family Sharing is not available for KUJI.</li>
+</ul>
+<h2>Removing KUJI</h2>
+<ol>
+<li>Put back anything you want to keep from <strong>Quarantine</strong>.</li>
+<li>Quit KUJI from its menu bar menu, and delete it from Applications.</li>
+<li>To remove what it kept on your Mac, delete the folder <code>~/Library/Containers/jp.co.soramitsu.kuji.mac</code>. Quarantined files still in it are
+then gone for good.</li>
+</ol>
+<p>Deleting the app does not cancel the subscription. Cancel it as above.</p>
+<h2>Contact</h2>
+<p>Email SORAMITSU at <a href="mailto:service@soramitsu.co.jp">service@soramitsu.co.jp</a> with “KUJI for Mac” in the subject. Please tell us your macOS version, KUJI's version (in <strong>About</strong>) and what you saw. We never ask for your Apple
+Account password.</p>
+<p>Soramitsu Co., Ltd., Link Square Shinjuku, 5-27-5 Sendagaya, Shibuya-ku, Tokyo, Japan</p>
+<p><a href="/privacy/">KUJI Privacy Policy</a></p>
+
+</main>
+</body>
+</html>
